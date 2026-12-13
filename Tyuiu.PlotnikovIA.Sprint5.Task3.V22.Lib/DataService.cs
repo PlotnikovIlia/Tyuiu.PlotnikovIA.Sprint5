@@ -1,27 +1,31 @@
-﻿using System.Text;
-using tyuiu.cources.programming.interfaces.Sprint5;
+﻿using tyuiu.cources.programming.interfaces.Sprint5;
+using System.IO;
 
-namespace Tyuiu.PlotnikovIA.Sprint5.Task3.V5.Lib
+namespace Tyuiu.PlotnikovIA.Sprint5.Task3.V22.Lib
 {
-    public class DataService : ISprint5Task3V5
+    public class DataService : ISprint5Task3V22
     {
         public string SaveToFileTextData(int x)
         {
-            string tempDir = Path.GetTempPath();
-            string path = Path.Combine(tempDir, "OutPutFileTask3.bin");
+            // Вычисляем значение функции
+            double result = Math.Pow(1 - x, 2) / (-3.0 * x);
 
-            FileInfo fileInfo = new FileInfo(path);
-            bool fileExists = fileInfo.Exists;
+            // Округляем до 3 знаков
+            result = Math.Round(result, 3);
 
-            if (fileExists)
-                File.Delete(path);
+            // Формируем путь с помощью Path.Combine() и Path.GetTempPath()
+            string tempPath = Path.GetTempPath();
+            string fileName = "OutPutFileTask3.bin";
+            string fullPath = Path.Combine(tempPath, fileName);
 
-            double y = 2 * x * x * x + x * x / 2 - 3.5 * x + 2;
-            using (BinaryWriter writer = new BinaryWriter(File.Open(path, FileMode.OpenOrCreate)))
+            // Записываем в бинарный файл
+            using (BinaryWriter writer = new BinaryWriter(File.Open(fullPath, FileMode.Create)))
             {
-                writer.Write(BitConverter.GetBytes(y));
+                writer.Write(result);
             }
-            return path;
+
+            // Возвращаем путь к файлу
+            return fullPath;
         }
     }
 }

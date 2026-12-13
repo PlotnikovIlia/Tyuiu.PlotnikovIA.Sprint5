@@ -15,9 +15,9 @@
     <Project Path="Tyuiu.PlotnikovIA.Sprint5.Task2.V9/Tyuiu.PlotnikovIA.Sprint5.Task2.V9.csproj" />
   </Folder>
   <Folder Name="/Task3/">
-    <Project Path="Tyuiu.PlotnikovIA.Sprint5.Task3.V5.Lib/Tyuiu.PlotnikovIA.Sprint5.Task3.V5.Lib.csproj" />
-    <Project Path="Tyuiu.PlotnikovIA.Sprint5.Task3.V5.Test/Tyuiu.PlotnikovIA.Sprint5.Task3.V5.Test.csproj" />
-    <Project Path="Tyuiu.PlotnikovIA.Sprint5.Task3.V5/Tyuiu.PlotnikovIA.Sprint5.Task3.V5.csproj" />
+    <Project Path="Tyuiu.PlotnikovIA.Sprint5.Task3.V22.Lib/Tyuiu.PlotnikovIA.Sprint5.Task3.V22.Lib.csproj" />
+    <Project Path="Tyuiu.PlotnikovIA.Sprint5.Task3.V22.Test/Tyuiu.PlotnikovIA.Sprint5.Task3.V22.Test.csproj" />
+    <Project Path="Tyuiu.PlotnikovIA.Sprint5.Task3.V22/Tyuiu.PlotnikovIA.Sprint5.Task3.V22.csproj" />
   </Folder>
   <Folder Name="/Task4/">
     <Project Path="Tyuiu.PlotnikovIA.Sprint5.Task4.V10.Lib/Tyuiu.PlotnikovIA.Sprint5.Task4.V10.Lib.csproj" />
