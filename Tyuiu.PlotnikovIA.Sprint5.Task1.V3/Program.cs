@@ -39,7 +39,7 @@ namespace Tyuiu.PlotnikovIA.Sprint5.Task1.V3
             Console.WriteLine("***************************************************************************");
 
             // Вызываем метод, который возвращает путь к сохраненному файлу
-            string path = ds.SaveResult(startValue, stopValue);
+            string path = ds.SaveToFileTextData(startValue, stopValue);
 
             // Читаем файл и выводим его содержимое (таблицу) на консоль
             string tableContent = System.IO.File.ReadAllText(path);

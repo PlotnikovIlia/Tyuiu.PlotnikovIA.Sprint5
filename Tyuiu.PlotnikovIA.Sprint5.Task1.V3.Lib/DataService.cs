@@ -7,7 +7,7 @@ namespace Tyuiu.PlotnikovIA.Sprint5.Task1.V3.Lib
 {
     public class DataService : ISprint5Task1V3
     {
-        public string SaveResult(int startValue, int stopValue)
+        public string SaveToFileTextData(int startValue, int stopValue)
         {
             // Составляем путь строго по заданию
             string tempPath = Path.GetTempPath();

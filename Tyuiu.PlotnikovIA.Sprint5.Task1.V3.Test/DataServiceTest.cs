@@ -14,7 +14,7 @@ namespace Tyuiu.PlotnikovIA.Sprint5.Task1.V3.Test
             int stopValue = 5;
 
             // Вызываем метод
-            string path = ds.SaveResult(startValue, stopValue);
+            string path = ds.SaveToFileTextData(startValue, stopValue);
 
             // Проверяем, что файл создан
             Assert.IsTrue(File.Exists(path));
