@@ -1,38 +1,57 @@
 ﻿using tyuiu.cources.programming.interfaces.Sprint5;
+using System.IO;
+using System.Text;
+using System.Globalization;
 
-namespace Tyuiu.PlotnikovIA.Sprint5.Task1.V12.Lib
+namespace Tyuiu.PlotnikovIA.Sprint5.Task1.V3.Lib
 {
-    public class DataService : ISprint5Task1V12
+    public class DataService : ISprint5Task1V3
     {
-        public string SaveToFileTextData(int startValue, int stopValue)
+        public string SaveResult(int startValue, int stopValue)
         {
+            // Составляем путь строго по заданию
+            string tempPath = Path.GetTempPath();
+            string fileName = "OutPutFileTask1.txt";
+            string fullPath = Path.Combine(tempPath, fileName);
 
-            string tempDir = Path.GetTempPath();
-            string path = Path.Combine(tempDir, "OutPutFileTask1.txt");
+            StringBuilder sb = new StringBuilder();
 
-            FileInfo fileInfo = new FileInfo(path);
-            bool fileExists = fileInfo.Exists;
+            // Формируем шапку таблицы
+            sb.AppendLine("+-------+--------+");
+            sb.AppendLine("|   X   |  F(X)  |");
+            sb.AppendLine("+-------+--------+");
 
-            if (fileExists)
-                File.Delete(path);
-
-
-            double y;
-            string strY;
-
+            // Табулируем функцию
             for (int x = startValue; x <= stopValue; x++)
             {
-                y = (5 * x + 2.5) / (Math.Sin(x) - 2) + 2;
-                y = Math.Round(y, 2);
-                strY = Convert.ToString(y);
+                double denominator = x + 2.5;
+                double y;
 
-                if (x != stopValue)
-                    File.AppendAllText(path, strY + Environment.NewLine);
+                // Проверка деления на ноль
+                if (denominator == 0)
+                {
+                    y = 0;
+                }
                 else
-                    File.AppendAllText(path, strY);
+                {
+                    // Вычисление значения функции
+                    y = (Math.Cos(2 * x) + Math.Sin(x)) / denominator + 2 * x;
+                }
+
+                // Округляем до 2 знаков
+                y = Math.Round(y, 2);
+
+                // Добавляем строку в таблицу. 
+                // Используем InvariantCulture, чтобы в файле была точка (а не запятая)
+                sb.AppendFormat(CultureInfo.InvariantCulture, "| {0,5} | {1,6:F2} |\n", x, y);
             }
 
-            return path;
+            sb.AppendLine("+-------+--------+");
+
+            // Записываем всё в файл
+            File.WriteAllText(fullPath, sb.ToString());
+
+            return fullPath;
         }
     }
 }

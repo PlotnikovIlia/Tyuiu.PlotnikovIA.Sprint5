@@ -1,24 +1,33 @@
-﻿
-using Tyuiu.PlotnikovIA.Sprint5.Task1.V12.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint5.Task1.V3.Lib;
+using System.IO;
 
-namespace Tyuiu.PlotnikovIA.Sprint5.Task1.V12.Test
+namespace Tyuiu.PlotnikovIA.Sprint5.Task1.V3.Test
 {
     [TestClass]
     public class DataServiceTest
     {
         [TestMethod]
-        public void CheckedExistFile()
+        public void ValidExpression()
         {
             DataService ds = new DataService();
-            ds.SaveToFileTextData(-5, 5);
+            int startValue = -5;
+            int stopValue = 5;
 
-            string path = Path.GetTempPath();
-            path = Path.Combine(path, "OutPutFileTask1.txt");
+            // Вызываем метод
+            string path = ds.SaveResult(startValue, stopValue);
 
-            FileInfo fileInfo = new FileInfo(path);
-            bool fileExists = fileInfo.Exists;
-            bool wait = true;
-            Assert.AreEqual(wait, fileExists);
+            // Проверяем, что файл создан
+            Assert.IsTrue(File.Exists(path));
+
+            // Читаем содержимое файла
+            string content = File.ReadAllText(path);
+
+            // Проверяем наличие конкретных значений в таблице
+            // Например, при x = 0: F(0) = (cos(0)+sin(0))/(0+2.5) + 0 = 1 / 2.5 = 0.40
+            Assert.IsTrue(content.Contains("0.40"));
+
+            // При x = 5: F(5) = (cos(10)+sin(5))/(7.5) + 10 ≈ 9.76
+            Assert.IsTrue(content.Contains("9.76"));
         }
     }
 }
