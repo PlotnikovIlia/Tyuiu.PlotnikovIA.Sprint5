@@ -1,25 +1,49 @@
 ﻿using tyuiu.cources.programming.interfaces.Sprint5;
+using System.IO;
+using System.Globalization;
 
-namespace Tyuiu.PlotnikovIA.Sprint5.Task5.V17.Lib
+namespace Tyuiu.PlotnikovIA.Sprint5.Task5.V18.Lib
 {
-    public class DataService : ISprint5Task5V17
+    public class DataService : ISprint5Task5V18
     {
         public double LoadFromDataFile(string path)
         {
-            string strX = File.ReadAllText(path);
-            strX = strX.Replace('.', ',');
-            string[] parts = strX.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            
-            double sum = 0;
-            double number;
-            foreach (string part in parts)
+            // Читаем весь текст из файла
+            string content = File.ReadAllText(path);
+
+            // Разбиваем текст на отдельные токены (числа)
+            string[] tokens = content.Split(new char[] { ' ', '\n', '\r', '\t', ';' }, StringSplitOptions.RemoveEmptyEntries);
+
+            double product = 1;
+            bool foundTwoDigit = false;
+
+            foreach (string token in tokens)
             {
-                number = Convert.ToDouble(part);
-                if (number > 0)
-                    sum += number;
+                // Заменяем запятую на точку для корректного парсинга
+                string normalizedToken = token.Replace(",", ".");
+
+                // Пытаемся преобразовать в число
+                if (double.TryParse(normalizedToken, NumberStyles.Any, CultureInfo.InvariantCulture, out double val))
+                {
+                    // Округляем до 3 знаков
+                    val = Math.Round(val, 3);
+
+                    // Проверяем, является ли число целым (нет дробной части)
+                    // и является ли оно двузначным (от 10 до 99 или от -99 до -10)
+                    if (val % 1 == 0)
+                    {
+                        int intVal = (int)val;
+                        if ((intVal >= 10 && intVal <= 99) || (intVal <= -10 && intVal >= -99))
+                        {
+                            product *= intVal;
+                            foundTwoDigit = true;
+                        }
+                    }
+                }
             }
-            return Math.Round(sum, 2);
-            
+
+            // Если двузначных чисел не найдено, возвращаем 0
+            return foundTwoDigit ? product : 0;
         }
     }
 }
