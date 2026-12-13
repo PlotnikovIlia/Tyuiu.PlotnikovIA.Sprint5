@@ -1,32 +1,38 @@
 ﻿using tyuiu.cources.programming.interfaces.Sprint5;
-using static System.Net.Mime.MediaTypeNames;
+using System.IO;
+using System.Text;
 
-namespace Tyuiu.PlotnikovIA.Sprint5.Task7.V6.Lib
+namespace Tyuiu.PlotnikovIA.Sprint5.Task7.V13.Lib
 {
-    public class DataService : ISprint5Task7V6
+    public class DataService : ISprint5Task7V13
     {
-
         public string LoadDataAndSave(string path)
         {
-            string strX = File.ReadAllText(path);
-            string res = "";
-            foreach (char c in strX)
-                if (char.IsLetter(c) && (c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z'))
-                    res += '#'; 
-                else
-                    res += c;
+            // Читаем исходный текст из файла
+            string inputText = File.ReadAllText(path);
 
-            string tempDir = Path.GetTempPath();
-            string path_out = Path.Combine(tempDir, "OutPutDataFileTask7V6.txt");
+            // Используем StringBuilder для эффективного формирования новой строки
+            StringBuilder sb = new StringBuilder();
 
-            FileInfo fileInfo = new FileInfo(path_out);
-            bool fileExists = fileInfo.Exists;
+            foreach (char c in inputText)
+            {
+                // Проверяем: если символ не является строчной латинской буквой (a-z)
+                if (!(c >= 'a' && c <= 'z'))
+                {
+                    sb.Append(c);
+                }
+            }
 
-            if (fileExists)
-                File.Delete(path_out);
-            File.AppendAllText(path_out, res);
+            // Составляем путь для выходного файла (временная папка)
+            string tempPath = Path.GetTempPath();
+            string fileName = "OutPutDataFileTask7V13.txt";
+            string fullPath = Path.Combine(tempPath, fileName);
 
-            return res;
+            // Записываем результат в новый файл
+            File.WriteAllText(fullPath, sb.ToString());
+
+            // Возвращаем путь к созданному файлу
+            return fullPath;
         }
     }
 }

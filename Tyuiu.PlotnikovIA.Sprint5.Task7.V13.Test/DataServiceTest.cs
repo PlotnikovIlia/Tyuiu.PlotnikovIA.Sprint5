@@ -1,7 +1,7 @@
-﻿
-using Tyuiu.PlotnikovIA.Sprint5.Task7.V6.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint5.Task7.V13.Lib;
+using System.IO;
 
-namespace Tyuiu.PlotnikovIA.Sprint5.Task7.V6.Test
+namespace Tyuiu.PlotnikovIA.Sprint5.Task7.V13.Test
 {
     [TestClass]
     public class DataServiceTest
@@ -9,24 +9,31 @@ namespace Tyuiu.PlotnikovIA.Sprint5.Task7.V6.Test
         [TestMethod]
         public void ValidExpression()
         {
-            string path = @"C:\DataSprint5\InPutDataFileTask7V6.txt";
-
-            FileInfo fileInfo = new FileInfo(path);
-            bool fileExists = fileInfo.Exists;
-            bool wait = true;
-            Assert.AreEqual(wait, fileExists);
-
             DataService ds = new DataService();
-            string res = ds.LoadDataAndSave(path);
 
-            string tempDir = Path.GetTempPath();
-            string path_out = Path.Combine(tempDir, "OutPutDataFileTask7V6.txt");
+            // Создаем временный файл для теста
+            string tempInputPath = Path.GetTempFileName();
 
-            fileInfo = new FileInfo(path_out);
-            fileExists = fileInfo.Exists;
-            wait = true;
-            Assert.AreEqual(wait, fileExists);
-            Assert.AreEqual("Привет, #####! #### моя Первая программа.", res);
+            // Строка для теста: "Hello World! Привет мир! 123."
+            // Строчные латинские буквы: e, l, l, o, o, r, l, d.
+            // Ожидаемая строка после удаления: "H W! Привет мир! 123."
+            File.WriteAllText(tempInputPath, "Hello World! Привет мир! 123.");
+
+            // Вызываем метод
+            string outputPath = ds.LoadDataAndSave(tempInputPath);
+
+            // Проверяем, что файл создан
+            Assert.IsTrue(File.Exists(outputPath));
+
+            // Читаем содержимое
+            string actualContent = File.ReadAllText(outputPath);
+            string expectedContent = "H W! Привет мир! 123.";
+
+            Assert.AreEqual(expectedContent, actualContent);
+
+            // Удаляем временные файлы
+            File.Delete(tempInputPath);
+            File.Delete(outputPath);
         }
     }
 }
