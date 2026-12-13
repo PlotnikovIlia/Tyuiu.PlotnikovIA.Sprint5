@@ -13,21 +13,19 @@ namespace Tyuiu.PlotnikovIA.Sprint5.Task1.V3.Test
             int startValue = -5;
             int stopValue = 5;
 
-            // Вызываем метод
             string path = ds.SaveToFileTextData(startValue, stopValue);
 
-            // Проверяем, что файл создан
             Assert.IsTrue(File.Exists(path));
 
-            // Читаем содержимое файла
             string content = File.ReadAllText(path);
 
-            // Проверяем наличие конкретных значений в таблице
-            // Например, при x = 0: F(0) = (cos(0)+sin(0))/(0+2.5) + 0 = 1 / 2.5 = 0.40
-            Assert.IsTrue(content.Contains("0.40"));
+            // Ожидаемая строка из платформы
+            string expected = "-11,22\n-8,65\n-4,76\n-6,47\n-2,98\n1\n1,82\n3,55\n6,99\n7,74\n9,03";
 
-            // При x = 5: F(5) = (cos(10)+sin(5))/(7.5) + 10 ≈ 9.76
-            Assert.IsTrue(content.Contains("9.76"));
+            // Нормализуем переносы строк на случай, если File.WriteAllText добавил \r\n
+            content = content.Replace("\r\n", "\n");
+
+            Assert.AreEqual(expected, content);
         }
     }
 }

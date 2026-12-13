@@ -1,31 +1,25 @@
 ﻿using tyuiu.cources.programming.interfaces.Sprint5;
 using System.IO;
-using System.Text;
 using System.Globalization;
 
 namespace Tyuiu.PlotnikovIA.Sprint5.Task1.V3.Lib
 {
     public class DataService : ISprint5Task1V3
     {
+        // Точное имя метода из интерфейса
         public string SaveToFileTextData(int startValue, int stopValue)
         {
-            // Составляем путь строго по заданию
             string tempPath = Path.GetTempPath();
             string fileName = "OutPutFileTask1.txt";
             string fullPath = Path.Combine(tempPath, fileName);
 
-            StringBuilder sb = new StringBuilder();
+            string[] results = new string[stopValue - startValue + 1];
+            int index = 0;
 
-            // Формируем шапку таблицы
-            sb.AppendLine("+-------+--------+");
-            sb.AppendLine("|   X   |  F(X)  |");
-            sb.AppendLine("+-------+--------+");
-
-            // Табулируем функцию
             for (int x = startValue; x <= stopValue; x++)
             {
                 double denominator = x + 2.5;
-                double y;
+                double y = 0;
 
                 // Проверка деления на ноль
                 if (denominator == 0)
@@ -34,23 +28,23 @@ namespace Tyuiu.PlotnikovIA.Sprint5.Task1.V3.Lib
                 }
                 else
                 {
-                    // Вычисление значения функции
-                    y = (Math.Cos(2 * x) + Math.Sin(x)) / denominator + 2 * x;
+                    // ВАЖНО: Деление применяется только к sin(x), а не ко всему числителю
+                    y = Math.Cos(2 * x) + Math.Sin(x) / denominator + 2 * x;
                 }
 
                 // Округляем до 2 знаков
                 y = Math.Round(y, 2);
 
-                // Добавляем строку в таблицу. 
-                // Используем InvariantCulture, чтобы в файле была точка (а не запятая)
-                sb.AppendFormat(CultureInfo.InvariantCulture, "| {0,5} | {1,6:F2} |\n", x, y);
+                // Форматируем: убираем лишние нули (1 вместо 1,00) и ставим запятую
+                results[index] = y.ToString("0.##").Replace(".", ",");
+                index++;
             }
 
-            sb.AppendLine("+-------+--------+");
+            // Объединяем через \n, как ожидает платформа
+            string content = string.Join("\n", results);
+            File.WriteAllText(fullPath, content);
 
-            // Записываем всё в файл
-            File.WriteAllText(fullPath, sb.ToString());
-
+            // Возвращаем путь к файлу
             return fullPath;
         }
     }

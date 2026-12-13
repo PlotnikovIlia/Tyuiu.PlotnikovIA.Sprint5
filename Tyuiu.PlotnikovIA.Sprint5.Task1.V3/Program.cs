@@ -1,4 +1,5 @@
 ﻿using Tyuiu.PlotnikovIA.Sprint5.Task1.V3.Lib;
+using System.IO;
 
 namespace Tyuiu.PlotnikovIA.Sprint5.Task1.V3
 {
@@ -20,7 +21,7 @@ namespace Tyuiu.PlotnikovIA.Sprint5.Task1.V3
             Console.WriteLine("* Дана функция F(x) = cos(2x) + sin(x) / (x + 2,5) + 2x.                  *");
             Console.WriteLine("* Произвести табулирование на диапазоне [-5; 5] с шагом 1.                *");
             Console.WriteLine("* Проверить деление на ноль. Результат сохранить в текстовый файл         *");
-            Console.WriteLine("* OutPutFileTask1.txt и вывести на консоль в таблицу.                     *");
+            Console.WriteLine("* OutPutFileTask1.txt и вывести на консоль.                               *");
             Console.WriteLine("* Значения округлить до двух знаков после запятой.                        *");
             Console.WriteLine("*                                                                         *");
             Console.WriteLine("***************************************************************************");
@@ -38,14 +39,13 @@ namespace Tyuiu.PlotnikovIA.Sprint5.Task1.V3
             Console.WriteLine("* РЕЗУЛЬТАТ:                                                              *");
             Console.WriteLine("***************************************************************************");
 
-            // Вызываем метод, который возвращает путь к сохраненному файлу
             string path = ds.SaveToFileTextData(startValue, stopValue);
 
-            // Читаем файл и выводим его содержимое (таблицу) на консоль
-            string tableContent = System.IO.File.ReadAllText(path);
-            Console.WriteLine(tableContent);
+            // Читаем файл и выводим на консоль то, что сохранилось
+            string content = File.ReadAllText(path);
+            Console.WriteLine(content);
 
-            Console.WriteLine("Файл сохранен по пути: " + path);
+            Console.WriteLine("\nФайл сохранен по пути: " + path);
 
             Console.Read();
         }
