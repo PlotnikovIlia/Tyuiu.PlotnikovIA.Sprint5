@@ -1,39 +1,50 @@
 ﻿using tyuiu.cources.programming.interfaces.Sprint5;
+using System.IO;
+using System.Text;
 
-namespace Tyuiu.PlotnikovIA.Sprint5.Task2.V25.Lib
+namespace Tyuiu.PlotnikovIA.Sprint5.Task2.V9.Lib
 {
-    public class DataService : ISprint5Task2V25
+    public class DataService : ISprint5Task2V9
     {
-       
         public string SaveToFileTextData(int[,] matrix)
         {
-            string tempDir = Path.GetTempPath();
-            string path = Path.Combine(tempDir, "OutPutFileTask2.csv");
+            int rows = matrix.GetLength(0);
+            int cols = matrix.GetLength(1);
 
-            FileInfo fileInfo = new FileInfo(path);
-            bool fileExists = fileInfo.Exists;
+            string[] lines = new string[rows];
 
-            if (fileExists)
-                File.Delete(path);
-
-            string info = "";
-            int len = 3;
-            for (int i = 0; i < len; i++)
+            for (int i = 0; i < rows; i++)
             {
-                for (int j = 0; j < len; j++)
+                string[] rowElements = new string[cols];
+                for (int j = 0; j < cols; j++)
                 {
-                    if (matrix[i, j] % 2 != 0)
-                        matrix[i, j] = 0;
-                    
-                    info += matrix[i, j].ToString();
-                    if (j < len - 1)
-                        info += ";";
+                    int val = matrix[i, j];
+
+                    // Если элемент нечетный, заменяем его на 0
+                    if (val % 2 != 0)
+                    {
+                        val = 0;
+                    }
+
+                    rowElements[j] = val.ToString();
                 }
-                info += "\n";
+
+                // Формируем строку, разделяя элементы точкой с запятой (как в исходнике)
+                lines[i] = string.Join(";", rowElements);
             }
 
-            File.AppendAllText(path, info);
-            return path;
+            // Объединяем строки через \n для корректного CSV
+            string content = string.Join("\n", lines);
+
+            // Составляем путь строго по заданию
+            string tempPath = Path.GetTempPath();
+            string fileName = "OutPutFileTask2.csv";
+            string fullPath = Path.Combine(tempPath, fileName);
+
+            // Записываем в файл
+            File.WriteAllText(fullPath, content);
+
+            return fullPath;
         }
     }
 }

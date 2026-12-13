@@ -1,25 +1,36 @@
-﻿
-using Tyuiu.PlotnikovIA.Sprint5.Task2.V25.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint5.Task2.V9.Lib;
+using System.IO;
 
-namespace Tyuiu.PlotnikovIA.Sprint5.Task2.V25.Test
+namespace Tyuiu.PlotnikovIA.Sprint5.Task2.V9.Test
 {
     [TestClass]
     public class DataServiceTest
     {
         [TestMethod]
-        public void CheckedExistFile()
+        public void ValidExpression()
         {
             DataService ds = new DataService();
-            int[,] mtrx = {{ 4, 8, 5},{1, 4, 2},{4, 9, 9}};
-            ds.SaveToFileTextData(mtrx);
 
-            string path = Path.GetTempPath();
-            path = Path.Combine(path, "OutPutFileTask2.csv");
+            int[,] matrix = new int[,]
+            {
+                { 6, 8, 3 },
+                { 2, 6, 8 },
+                { 1, 7, 1 }
+            };
 
-            FileInfo fileInfo = new FileInfo(path);
-            bool fileExists = fileInfo.Exists;
-            bool wait = true;
-            Assert.AreEqual(wait, fileExists);
+            string path = ds.SaveToFileTextData(matrix);
+
+            Assert.IsTrue(File.Exists(path));
+
+            string content = File.ReadAllText(path);
+
+            // Нормализуем переносы строк на случай \r\n
+            content = content.Replace("\r\n", "\n");
+
+            // Ожидаемый результат без пробелов, разделенный ; и \n
+            string expected = "6;8;0\n2;6;8\n0;0;0";
+
+            Assert.AreEqual(expected, content);
         }
     }
 }
