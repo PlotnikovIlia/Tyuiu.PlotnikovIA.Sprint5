@@ -1,20 +1,29 @@
 ﻿using tyuiu.cources.programming.interfaces.Sprint5;
-using System.IO; 
+using System.IO;
 
-namespace Tyuiu.PlotnikovIA.Sprint5.Task0.V3.Lib
+namespace Tyuiu.PlotnikovIA.Sprint5.Task0.V7.Lib
 {
-    public class DataService : ISprint5Task0V3
+    public class DataService : ISprint5Task0V7
     {
         public string SaveToFileTextData(int x)
         {
-            
-            var y = -0.25*(x*x*x - 3*x*x+4);
-            y = Math.Round(y, 3);
-            string tempDir = Path.GetTempPath();
-            string path = Path.Combine(tempDir, "OutPutFileTask0.txt");
-            File.WriteAllText(path, y.ToString());
-            return path;
-        }
+            // Вычисляем значение функции
+            double result = -Math.Pow(x, 3) + 4 * Math.Pow(x, 2) - 1.5 * x;
 
+            // Округляем до 3 знаков
+            result = Math.Round(result, 3);
+
+            // Формируем путь с помощью Path.Combine() и Path.GetTempPath()
+            string tempPath = Path.GetTempPath();
+            string fileName = "OutPutFileTask0.txt";
+            string fullPath = Path.Combine(tempPath, fileName);
+
+            // Сохраняем результат в файл
+            // Используем InvariantCulture, чтобы десятичным разделителем всегда была точка
+            File.WriteAllText(fullPath, result.ToString(System.Globalization.CultureInfo.InvariantCulture));
+
+            // Возвращаем путь к файлу
+            return fullPath;
+        }
     }
 }

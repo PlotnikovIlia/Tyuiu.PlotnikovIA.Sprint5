@@ -1,24 +1,31 @@
-﻿using System.IO;
-using Tyuiu.PlotnikovIA.Sprint5.Task0.V3.Lib;
+﻿using Tyuiu.PlotnikovIA.Sprint5.Task0.V7.Lib;
+using System.IO;
 
-namespace Tyuiu.PlotnikovIA.Sprint5.Task0.V3.Test
+namespace Tyuiu.PlotnikovIA.Sprint5.Task0.V7.Test
 {
     [TestClass]
     public class DataServiceTest
     {
         [TestMethod]
-        public void CheckedExistFile()
+        public void ValidExpression()
         {
             DataService ds = new DataService();
-            ds.SaveToFileTextData(3);
+            int x = 4;
 
-            string path = Path.GetTempPath();
-            path = Path.Combine(path, "OutPutFileTask0.txt");
+            // Вызываем метод
+            string path = ds.SaveToFileTextData(x);
 
-            FileInfo fileInfo = new FileInfo(path);
-            bool fileExists = fileInfo.Exists;
-            bool wait = true;
-            Assert.AreEqual(wait, fileExists);
+            // Проверяем, что файл создан
+            Assert.IsTrue(File.Exists(path));
+
+            // Читаем содержимое файла
+            string actualContent = File.ReadAllText(path);
+
+            // Преобразуем строку в число для безопасного сравнения (учитывая точку/запятую)
+            double actualValue = double.Parse(actualContent, System.Globalization.CultureInfo.InvariantCulture);
+
+            // Ожидаемое значение: -6
+            Assert.AreEqual(-6.0, actualValue, 1e-3);
         }
     }
 }
