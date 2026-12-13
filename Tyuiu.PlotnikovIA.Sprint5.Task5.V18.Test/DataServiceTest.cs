@@ -10,20 +10,16 @@ namespace Tyuiu.PlotnikovIA.Sprint5.Task5.V18.Test
         public void ValidExpression()
         {
             DataService ds = new DataService();
-
-            // Создаем временный файл для теста
             string tempPath = Path.GetTempFileName();
 
-            // Записываем тестовый набор: 10, 20, 99 (двузначные), 5 (однозначное), 3.14159 (вещественное), 100 (трехзначное)
-            File.WriteAllText(tempPath, "10 5 20 3.14159 99 100");
+            // 10.5 и 20 - двузначные. 5 и 100.1 - не двузначные.
+            File.WriteAllText(tempPath, "10.5 5 20 100.1");
 
-            // Вызываем метод
             double res = ds.LoadFromDataFile(tempPath);
 
-            // Ожидаемое произведение: 10 * 20 * 99 = 19800
-            Assert.AreEqual(19800, res);
+            // 10.5 * 20 = 210
+            Assert.AreEqual(210.0, res);
 
-            // Удаляем временный файл
             File.Delete(tempPath);
         }
     }

@@ -26,7 +26,6 @@ namespace Tyuiu.PlotnikovIA.Sprint5.Task5.V18
             Console.WriteLine("* ИСХОДНЫЕ ДАННЫЕ:                                                        *");
             Console.WriteLine("***************************************************************************");
 
-            // Составляем путь с помощью Path.Combine()
             string directory = Path.Combine("C:\\", "DataSprint5");
             string fileName = "InPutDataFileTask5V18.txt";
             string fullPath = Path.Combine(directory, fileName);
